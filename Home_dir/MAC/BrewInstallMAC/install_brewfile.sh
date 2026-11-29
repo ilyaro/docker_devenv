@@ -157,6 +157,9 @@ helm plugin install https://github.com/databus23/helm-diff
 ## Install version 0.155 of helmfile that is we use 
 curl -L https://github.com/helmfile/helmfile/releases/download/v0.155.0/helmfile_0.155.0_darwin_arm64.tar.gz | tar xz && sudo mv helmfile /usr/local/bin/ && sudo chmod +x /usr/local/bin/helmfile
 
+## Set path for finder to run Lens aws and others 
+sudo launchctl config user path "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+
 echo "=========================================================="
 echo "Environment setup complete"
 echo "=========================================================="
