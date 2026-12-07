@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "jira": {
+      "type": "stdio",
+      "command": "/bin/bash",
+      "args": [
+        "-lc",
+        "JIRA_PERSONAL_TOKEN=\"$(op read 'op://Employee/jira-mcp/password')\" uvx mcp-atlassian"
+      ],
+      "env": {
+        "JIRA_URL": "https://jira-prd.checkpoint.com",
+        "UV_INDEX_URL": "https://artifactory-remote.checkpoint.com/artifactory/api/pypi/pypi/simple"
+      }
+    },
+    "wiki": {
+      "type": "stdio",
+      "command": "/bin/bash",
+      "args": [
+        "-lc",
+        "CONFLUENCE_PERSONAL_TOKEN=\"$(op read 'op://Employee/wiki-mcp/password')\" uvx mcp-atlassian"
+      ],
+      "env": {
+        "CONFLUENCE_URL": "https://wiki.checkpoint.com/confluence",
+        "UV_INDEX_URL": "https://artifactory-remote.checkpoint.com/artifactory/api/pypi/pypi/simple"
+      }
+    }
+  }
+}
